@@ -1,0 +1,19 @@
+{
+  "name": "mi-repertorio",
+  "version": "1.0.0",
+  "description": "Servidor Express para gestionar repertorio de canciones",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "keywords": ["express", "crud", "nodejs"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

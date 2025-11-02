@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Repertorio - E-Sueño</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .form-section h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-weight: 600;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .canciones-list h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #e0e0e0;
+      transition: background-color 0.2s;
+    }
+
+    tbody tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .btn-editar, .btn-eliminar {
+      padding: 8px 15px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-editar {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-editar:hover {
+      opacity: 0.8;
+    }
+
+    .btn-eliminar {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .btn-eliminar:hover {
+      opacity: 0.8;
+    }
+
+    .mensaje {
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .mensaje.exito {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .mensaje.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .mensaje.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      table {
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎵 Mi Repertorio</h1>
+      <p>Escuela de Música "E-Sueño"</p>
+    </header>
+
+    <div class="content">
+      <div id="mensaje" class="mensaje"></div>
+
+      <div class="form-section">
+        <h2 id="form-titulo">➕ Agregar Nueva Canción</h2>
+        <form id="form-cancion">
+          <input type="hidden" id="cancion-id">
+          <div class="form-group">
+            <label for="titulo">Título de la Canción:</label>
+            <input type="text" id="titulo" required>
+          </div>
+          <div class="form-group">
+            <label for="artista">Artista:</label>
+            <input type="text" id="artista" required>
+          </div>
+          <div class="form-group">
+            <label for="tono">Tono:</label>
+            <input type="text" id="tono" placeholder="Ej: C Mayor, Am" required>
+          </div>
+          <button type="submit" id="btn-submit">Agregar Canción</button>
+          <button type="button" id="btn-cancelar" style="display: none; background: #757575;">Cancelar</button>
+        </form>
+      </div>
+
+      <div class="canciones-list">
+        <h2>📋 Repertorio de Canciones</h2>
+        <table id="tabla-canciones">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Artista</th>
+              <th>Tono</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-canciones">
+            <!-- Las canciones se cargarán aquí -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let modoEdicion = false;
+
+    // Función para mostrar mensajes
+    function mostrarMensaje(texto, tipo) {
+      const mensaje = document.getElementById('mensaje');
+      mensaje.textContent = texto;
+      mensaje.className = `mensaje ${tipo} show`;
+      setTimeout(() => {
+        mensaje.classList.remove('show');
+      }, 3000);
+    }
+
+    // Función para cargar todas las canciones
+    async function cargarCanciones() {
+      try {
+        const response = await fetch('/canciones');
+        const canciones = await response.json();
+        
+        const tbody = document.getElementById('tbody-canciones');
+        tbody.innerHTML = '';
+        
+        canciones.forEach(cancion => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${cancion.id}</td>
+            <td>${cancion.titulo}</td>
+            <td>${cancion.artista}</td>
+            <td>${cancion.tono}</td>
+            <td>
+              <button class="btn-editar" onclick="editarCancion('${cancion.id}')">Editar</button>
+              <button class="btn-eliminar" onclick="eliminarCancion('${cancion.id}')">Eliminar</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (error) {
+        mostrarMensaje('Error al cargar las canciones', 'error');
+      }
+    }
+
+    // Función para agregar o actualizar una canción
+    document.getElementById('form-cancion').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('cancion-id').value;
+      const titulo = document.getElementById('titulo').value;
+      const artista = document.getElementById('artista').value;
+      const tono = document.getElementById('tono').value;
+      
+      const cancion = { titulo, artista, tono };
+      
+      try {
+        let response;
+        if (modoEdicion) {
+          response = await fetch(`/canciones/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cancion)
+          });
+          mostrarMensaje('Canción actualizada con éxito', 'exito');
+        } else {
+          response = await fetch('/canciones', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cancion)
+          });
+          mostrarMensaje('Canción agregada con éxito', 'exito');
+        }
+        
+        limpiarFormulario();
+        cargarCanciones();
+      } catch (error) {
+        mostrarMensaje('Error al guardar la canción', 'error');
+      }
+    });
+
+    // Función para editar una canción
+    async function editarCancion(id) {
+      try {
+        const response = await fetch('/canciones');
+        const canciones = await response.json();
+        const cancion = canciones.find(c => c.id === id);
+        
+        if (cancion) {
+          document.getElementById('cancion-id').value = cancion.id;
+          document.getElementById('titulo').value = cancion.titulo;
+          document.getElementById('artista').value = cancion.artista;
+          document.getElementById('tono').value = cancion.tono;
+          
+          document.getElementById('form-titulo').textContent = '✏️ Editar Canción';
+          document.getElementById('btn-submit').textContent = 'Actualizar Canción';
+          document.getElementById('btn-cancelar').style.display = 'inline-block';
+          modoEdicion = true;
+        }
+      } catch (error) {
+        mostrarMensaje('Error al cargar la canción', 'error');
+      }
+    }
+
+    // Función para eliminar una canción
+    async function eliminarCancion(id) {
+      if (confirm('¿Estás seguro de que deseas eliminar esta canción?')) {
+        try {
+          await fetch(`/canciones/${id}`, {
+            method: 'DELETE'
+          });
+          mostrarMensaje('Canción eliminada con éxito', 'exito');
+          cargarCanciones();
+        } catch (error) {
+          mostrarMensaje('Error al eliminar la canción', 'error');
+        }
+      }
+    }
+
+    // Función para limpiar el formulario
+    function limpiarFormulario() {
+      document.getElementById('form-cancion').reset();
+      document.getElementById('cancion-id').value = '';
+      document.getElementById('form-titulo').textContent = '➕ Agregar Nueva Canción';
+      document.getElementById('btn-submit').textContent = 'Agregar Canción';
+      document.getElementById('btn-cancelar').style.display = 'none';
+      modoEdicion = false;
+    }
+
+    // Botón cancelar
+    document.getElementById('btn-cancelar').addEventListener('click', limpiarFormulario);
+
+    // Cargar canciones al iniciar
+    cargarCanciones();
+  </script>
+</body>
+</html>

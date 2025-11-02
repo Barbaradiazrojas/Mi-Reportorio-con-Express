@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "titulo": "Bohemian Rhapsody",
+    "artista": "Queen",
+    "tono": "Bb Mayor"
+  },
+  {
+    "id": "2",
+    "titulo": "Imagine",
+    "artista": "John Lennon",
+    "tono": "C Mayor"
+  }
+]
